@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (git-ignored). This module is never applied by CI.
+project_id                 = "my-project-id"
+region                     = "us-central1"
+image                      = "us-central1-docker.pkg.dev/my-project-id/keybroker/keybroker@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+config_file                = "../examples/config.yaml"
+github_repository          = "acme/keybroker"
+github_repository_owner_id = "123456789"
+allow_unauthenticated      = false
