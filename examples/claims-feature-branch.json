@@ -1,0 +1,9 @@
+{
+  "iss": "https://token.actions.githubusercontent.com",
+  "sub": "repo:acme/payments:ref:refs/heads/feature-x",
+  "repository": "acme/payments",
+  "repository_owner": "acme",
+  "ref": "refs/heads/feature-x",
+  "event_name": "push",
+  "job_workflow_ref": "acme/payments/.github/workflows/deploy.yml@refs/heads/feature-x"
+}
