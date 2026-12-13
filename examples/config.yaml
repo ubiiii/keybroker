@@ -1,0 +1,48 @@
+# Example configuration for GitHub Actions workloads.
+# Replace "acme" with your organisation. Every value here is reviewed config:
+# keep this file in version control and require review for changes.
+
+broker:
+  issuer: https://keybroker.example.com   # "iss" of minted tokens
+  default_ttl: 5m                          # hard cap is 15m, not configurable
+  clock_skew: 30s
+  max_inbound_token_age: 1h
+  expose_deny_reasons: false               # explanations always go to the audit log
+  rate_limit: {per_minute: 30, burst: 10}  # per authenticated subject
+  global_rate_limit: {per_minute: 3000, burst: 200}
+  replay_cache_size: 100000
+
+issuers:
+  - issuer: https://token.actions.githubusercontent.com
+    jwks_url: https://token.actions.githubusercontent.com/.well-known/jwks
+    # Set the audience explicitly in the workflow (core.getIDToken("keybroker"))
+    # so tokens minted for other relying parties are not accepted here.
+    audiences: [keybroker]
+    algorithms: [RS256]
+
+policy:
+  rules:
+    # Production deploys: only main, only from the protected environment.
+    - name: payments-deploy-prod
+      issuer: https://token.actions.githubusercontent.com
+      match:
+        repository: acme/payments
+        ref: refs/heads/main
+        environment: production
+        # Pin the workflow file too, so a new workflow on main cannot reuse
+        # the environment without review.
+        job_workflow_ref: acme/payments/.github/workflows/deploy.yml@refs/heads/main
+      scopes: [deploy:payments]
+      audiences: [deployer]
+      ttl: 10m
+
+    # Any acme repo, any branch: read-only artifact access.
+    - name: org-artifacts-read
+      issuer: https://token.actions.githubusercontent.com
+      match:
+        repository_owner: acme
+        # repository_owner_id is stable across org renames; prefer it when known.
+        event_name: [push, workflow_dispatch]
+      scopes: [artifacts:read]
+      audiences: [artifact-store]
+      ttl: 5m

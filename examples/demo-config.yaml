@@ -1,0 +1,33 @@
+# Local demo only: trusts cmd/fakeissuer on loopback over plain HTTP.
+broker:
+  issuer: http://127.0.0.1:8080
+  default_ttl: 5m
+  expose_deny_reasons: true   # demo: show why a request was denied
+  rate_limit: {per_minute: 60, burst: 5}
+
+issuers:
+  - issuer: http://127.0.0.1:9000
+    jwks_url: http://127.0.0.1:9000/.well-known/jwks
+    insecure_allow_http: true   # loopback only; rejected for any other host
+    audiences: [keybroker]
+    algorithms: [RS256]
+
+policy:
+  rules:
+    - name: payments-deploy-prod
+      issuer: http://127.0.0.1:9000
+      match:
+        repository: acme/payments
+        ref: refs/heads/main
+        environment: production
+      scopes: [deploy:payments, artifacts:read]
+      audiences: [deployer]
+      ttl: 10m
+      backend: mock
+    - name: org-artifacts-read
+      issuer: http://127.0.0.1:9000
+      match:
+        repository_owner: acme
+        ref: refs/heads/*
+      scopes: [artifacts:read]
+      audiences: [artifact-store]
