@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/utkarshlubal/keybroker/internal/backend"
+	"github.com/ubiiii/keybroker/internal/backend"
 )
 
 func TestMock(t *testing.T) {

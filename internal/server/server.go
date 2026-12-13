@@ -18,13 +18,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/utkarshlubal/keybroker/internal/audit"
-	"github.com/utkarshlubal/keybroker/internal/backend"
-	"github.com/utkarshlubal/keybroker/internal/mint"
-	"github.com/utkarshlubal/keybroker/internal/oidc"
-	"github.com/utkarshlubal/keybroker/internal/policy"
-	"github.com/utkarshlubal/keybroker/internal/ratelimit"
-	"github.com/utkarshlubal/keybroker/internal/replay"
+	"github.com/ubiiii/keybroker/internal/audit"
+	"github.com/ubiiii/keybroker/internal/backend"
+	"github.com/ubiiii/keybroker/internal/mint"
+	"github.com/ubiiii/keybroker/internal/oidc"
+	"github.com/ubiiii/keybroker/internal/policy"
+	"github.com/ubiiii/keybroker/internal/ratelimit"
+	"github.com/ubiiii/keybroker/internal/replay"
 )
 
 const (

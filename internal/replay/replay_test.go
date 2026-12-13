@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/utkarshlubal/keybroker/internal/replay"
+	"github.com/ubiiii/keybroker/internal/replay"
 )
 
 type clock struct {

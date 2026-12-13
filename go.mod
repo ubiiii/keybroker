@@ -1,4 +1,4 @@
-module github.com/utkarshlubal/keybroker
+module github.com/ubiiii/keybroker
 
 go 1.24.0
 

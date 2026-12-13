@@ -17,8 +17,8 @@ import (
 
 	jose "github.com/go-jose/go-jose/v4"
 
-	"github.com/utkarshlubal/keybroker/internal/oidc"
-	"github.com/utkarshlubal/keybroker/internal/testissuer"
+	"github.com/ubiiii/keybroker/internal/oidc"
+	"github.com/ubiiii/keybroker/internal/testissuer"
 )
 
 // countingServer serves iss's JWKS, counts hits, and can be switched to fail.

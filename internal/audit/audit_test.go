@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/utkarshlubal/keybroker/internal/audit"
+	"github.com/ubiiii/keybroker/internal/audit"
 )
 
 const fakeJWT = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImsxIn0.eyJzdWIiOiJ4In0.c2lnbmF0dXJl"

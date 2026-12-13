@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/utkarshlubal/keybroker/internal/ratelimit"
+	"github.com/ubiiii/keybroker/internal/ratelimit"
 )
 
 type clock struct {

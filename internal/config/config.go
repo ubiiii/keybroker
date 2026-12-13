@@ -22,7 +22,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/utkarshlubal/keybroker/internal/policy"
+	"github.com/ubiiii/keybroker/internal/policy"
 )
 
 // HardMaxTTL is the absolute ceiling on the lifetime of any token keybroker

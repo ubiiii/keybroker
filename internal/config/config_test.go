@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/utkarshlubal/keybroker/internal/config"
+	"github.com/ubiiii/keybroker/internal/config"
 )
 
 func TestExampleConfigsLoad(t *testing.T) {

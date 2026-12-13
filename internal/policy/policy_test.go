@@ -8,7 +8,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/utkarshlubal/keybroker/internal/policy"
+	"github.com/ubiiii/keybroker/internal/policy"
 )
 
 const gh = "https://token.actions.githubusercontent.com"

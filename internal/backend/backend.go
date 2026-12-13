@@ -14,7 +14,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/utkarshlubal/keybroker/internal/mint"
+	"github.com/ubiiii/keybroker/internal/mint"
 )
 
 // Grant is what the policy engine allowed.

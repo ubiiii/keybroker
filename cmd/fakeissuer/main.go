@@ -14,7 +14,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/utkarshlubal/keybroker/internal/testissuer"
+	"github.com/ubiiii/keybroker/internal/testissuer"
 )
 
 func main() {

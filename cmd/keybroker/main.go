@@ -22,15 +22,15 @@ import (
 
 	jose "github.com/go-jose/go-jose/v4"
 
-	"github.com/utkarshlubal/keybroker/internal/audit"
-	"github.com/utkarshlubal/keybroker/internal/backend"
-	"github.com/utkarshlubal/keybroker/internal/config"
-	"github.com/utkarshlubal/keybroker/internal/mint"
-	"github.com/utkarshlubal/keybroker/internal/oidc"
-	"github.com/utkarshlubal/keybroker/internal/policy"
-	"github.com/utkarshlubal/keybroker/internal/ratelimit"
-	"github.com/utkarshlubal/keybroker/internal/replay"
-	"github.com/utkarshlubal/keybroker/internal/server"
+	"github.com/ubiiii/keybroker/internal/audit"
+	"github.com/ubiiii/keybroker/internal/backend"
+	"github.com/ubiiii/keybroker/internal/config"
+	"github.com/ubiiii/keybroker/internal/mint"
+	"github.com/ubiiii/keybroker/internal/oidc"
+	"github.com/ubiiii/keybroker/internal/policy"
+	"github.com/ubiiii/keybroker/internal/ratelimit"
+	"github.com/ubiiii/keybroker/internal/replay"
+	"github.com/ubiiii/keybroker/internal/server"
 )
 
 func main() {

@@ -11,7 +11,7 @@ import (
 	jose "github.com/go-jose/go-jose/v4"
 	"github.com/go-jose/go-jose/v4/jwt"
 
-	"github.com/utkarshlubal/keybroker/internal/mint"
+	"github.com/ubiiii/keybroker/internal/mint"
 )
 
 func newSigner(t *testing.T, now time.Time, prev ...ed25519.PublicKey) (*mint.Signer, ed25519.PrivateKey) {
